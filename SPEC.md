@@ -17,7 +17,7 @@ An **edit** is one syntactic change at one location of the document: a `(locatio
 | `increase` / `decrease` | an ordered field's value grows or shrinks |
 | `change` | a field's value is replaced by an incomparable value |
 
-The edit space is enumerated mechanically from the object model, so it is complete by construction: 15,255 edits as of this version, growing only when the OpenAPI specification itself grows.
+The edit space is enumerated mechanically from the object model, so it is complete by construction, growing only when the OpenAPI specification itself grows.
 
 The location syntax is this model's own, deliberately. JSONPath (RFC 9535), which the OpenAPI Overlay Specification uses for its targets, expresses most of these paths directly, but not all of them: locations here address the object model rather than a document instance (the `schema` segment covers the schema and its sub-schemas at any depth), and the `x-*` form matches key names by prefix, which JSONPath expresses only through filter expressions. Aligning with JSONPath where the semantics permit is an open question; see the issue tracker.
 
