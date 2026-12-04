@@ -2,7 +2,7 @@
 # do not edit by hand. See README.md for how to propose a change.
 model: OpenAPI Changes Model
 version: 0.1.0-draft
-generated_from: oasdiff v1.41.0
+generated_from: oasdiff v1.42.0
 vocabulary:
     locations: 'A location is a path through the OpenAPI object model, dot-separated, with * standing in for a name the API author chooses (a path, a method, a media type, a property name) and x-* for a specification extension: paths.*.*.requestBody.content.*.schema.maxLength names the maxLength keyword of any request body schema. A claim is location:action[,action...], the edits a change covers; a claim pattern may use ** to cover a location family.'
     actions:
@@ -709,6 +709,16 @@ changes:
         - paths.*.*.parameters.*:add
       description: optional request parameter added to endpoint
       message: added the new optional %s request parameter %s
+    - id: new-optional-request-parameter-property
+      level: info
+      direction: request
+      area: parameters
+      kind: existence
+      effect: none
+      claims:
+        - paths.*.*.parameters.*.schema.properties.*:add
+      description: optional property added to request parameter
+      message: added the new optional property %s to the %s request parameter %s
     - id: new-optional-request-property
       level: info
       direction: request
@@ -759,6 +769,16 @@ changes:
         - paths.*.*.parameters.*:add
       description: required request parameter added to endpoint
       message: added the new required %s request parameter %s
+    - id: new-required-request-parameter-property
+      level: error
+      direction: request
+      area: parameters
+      kind: existence
+      effect: narrows
+      claims:
+        - paths.*.*.parameters.*.schema.properties.*:add
+      description: required property added to request parameter
+      message: added the new required property %s to the %s request parameter %s
     - id: new-required-request-property
       level: error
       direction: request
@@ -986,7 +1006,7 @@ changes:
     - id: request-body-content-encoding-changed
       level: error
       direction: request
-      area: requestBody
+      area: schema
       kind: type
       effect: incomparable
       claims:
@@ -996,7 +1016,7 @@ changes:
     - id: request-body-content-media-type-changed
       level: error
       direction: request
-      area: requestBody
+      area: schema
       kind: type
       effect: incomparable
       claims:
@@ -2315,7 +2335,7 @@ changes:
     - id: request-parameter-exclusive-max-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2355,7 +2375,7 @@ changes:
     - id: request-parameter-exclusive-min-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2385,7 +2405,7 @@ changes:
     - id: request-parameter-max-contains-decreased
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2395,7 +2415,7 @@ changes:
     - id: request-parameter-max-contains-increased
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2405,7 +2425,7 @@ changes:
     - id: request-parameter-max-contains-set
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2415,7 +2435,7 @@ changes:
     - id: request-parameter-max-contains-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2465,7 +2485,7 @@ changes:
     - id: request-parameter-max-items-set
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2475,7 +2495,7 @@ changes:
     - id: request-parameter-max-items-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2515,7 +2535,7 @@ changes:
     - id: request-parameter-max-length-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2525,7 +2545,7 @@ changes:
     - id: request-parameter-max-properties-decreased
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2535,7 +2555,7 @@ changes:
     - id: request-parameter-max-properties-increased
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2545,7 +2565,7 @@ changes:
     - id: request-parameter-max-properties-set
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2555,7 +2575,7 @@ changes:
     - id: request-parameter-max-properties-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2575,7 +2595,7 @@ changes:
     - id: request-parameter-max-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2585,7 +2605,7 @@ changes:
     - id: request-parameter-min-contains-decreased
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2595,7 +2615,7 @@ changes:
     - id: request-parameter-min-contains-increased
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2605,7 +2625,7 @@ changes:
     - id: request-parameter-min-contains-set
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2615,7 +2635,7 @@ changes:
     - id: request-parameter-min-contains-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2675,7 +2695,7 @@ changes:
     - id: request-parameter-min-items-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2705,7 +2725,7 @@ changes:
     - id: request-parameter-min-length-set
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2715,7 +2735,7 @@ changes:
     - id: request-parameter-min-length-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2725,7 +2745,7 @@ changes:
     - id: request-parameter-min-properties-decreased
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2735,7 +2755,7 @@ changes:
     - id: request-parameter-min-properties-increased
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2745,7 +2765,7 @@ changes:
     - id: request-parameter-min-properties-set
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2755,7 +2775,7 @@ changes:
     - id: request-parameter-min-properties-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2775,7 +2795,7 @@ changes:
     - id: request-parameter-min-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2785,7 +2805,7 @@ changes:
     - id: request-parameter-multiple-of-set
       level: error
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: narrows
       claims:
@@ -2795,7 +2815,7 @@ changes:
     - id: request-parameter-multiple-of-unset
       level: info
       direction: request
-      area: schema
+      area: parameters
       kind: constraints
       effect: widens
       claims:
@@ -2874,6 +2894,16 @@ changes:
         - paths.*.*.parameters.*.schema.type:add
       description: request parameter property became nullable
       message: the %s property of the %s request parameter %s became nullable
+    - id: request-parameter-property-became-required
+      level: error
+      direction: request
+      area: parameters
+      kind: requiredness
+      effect: narrows
+      claims:
+        - paths.*.*.parameters.*.schema.required:add
+      description: request parameter property became required
+      message: the property %s of the %s request parameter %s became required
     - id: request-parameter-property-enum-value-added
       level: info
       direction: request
@@ -2914,6 +2944,16 @@ changes:
         - paths.*.*.parameters.*.schema.type:add
       description: request parameter property list-of-types widened
       message: property %s of %s request parameter %s list-of-types was widened by adding types %s
+    - id: request-parameter-property-removed
+      level: warning
+      direction: request
+      area: parameters
+      kind: existence
+      effect: unknown
+      claims:
+        - paths.*.*.parameters.*.schema.properties.*:remove
+      description: request parameter property removed
+      message: removed the property %s from the %s request parameter %s
     - id: request-parameter-property-schema-became-false
       level: error
       direction: request
@@ -4802,7 +4842,7 @@ changes:
     - id: response-body-content-encoding-changed
       level: error
       direction: response
-      area: responses
+      area: schema
       kind: type
       effect: incomparable
       claims:
@@ -4812,7 +4852,7 @@ changes:
     - id: response-body-content-media-type-changed
       level: error
       direction: response
-      area: responses
+      area: schema
       kind: type
       effect: incomparable
       claims:
@@ -5914,7 +5954,7 @@ changes:
     - id: response-header-exclusive-max-decreased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -5924,7 +5964,7 @@ changes:
     - id: response-header-exclusive-max-increased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -5934,7 +5974,7 @@ changes:
     - id: response-header-exclusive-max-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -5944,7 +5984,7 @@ changes:
     - id: response-header-exclusive-max-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -5954,7 +5994,7 @@ changes:
     - id: response-header-exclusive-min-decreased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -5964,7 +6004,7 @@ changes:
     - id: response-header-exclusive-min-increased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -5974,7 +6014,7 @@ changes:
     - id: response-header-exclusive-min-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -5984,7 +6024,7 @@ changes:
     - id: response-header-exclusive-min-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -5994,7 +6034,7 @@ changes:
     - id: response-header-max-contains-decreased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6004,7 +6044,7 @@ changes:
     - id: response-header-max-contains-increased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6014,7 +6054,7 @@ changes:
     - id: response-header-max-contains-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6024,7 +6064,7 @@ changes:
     - id: response-header-max-contains-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6034,7 +6074,7 @@ changes:
     - id: response-header-max-decreased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6044,7 +6084,7 @@ changes:
     - id: response-header-max-increased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6054,7 +6094,7 @@ changes:
     - id: response-header-max-items-decreased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6064,7 +6104,7 @@ changes:
     - id: response-header-max-items-increased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6074,7 +6114,7 @@ changes:
     - id: response-header-max-items-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6084,7 +6124,7 @@ changes:
     - id: response-header-max-items-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6094,7 +6134,7 @@ changes:
     - id: response-header-max-length-decreased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6104,7 +6144,7 @@ changes:
     - id: response-header-max-length-increased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6114,7 +6154,7 @@ changes:
     - id: response-header-max-length-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6124,7 +6164,7 @@ changes:
     - id: response-header-max-length-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6134,7 +6174,7 @@ changes:
     - id: response-header-max-properties-decreased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6144,7 +6184,7 @@ changes:
     - id: response-header-max-properties-increased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6154,7 +6194,7 @@ changes:
     - id: response-header-max-properties-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6164,7 +6204,7 @@ changes:
     - id: response-header-max-properties-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6174,7 +6214,7 @@ changes:
     - id: response-header-max-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6184,7 +6224,7 @@ changes:
     - id: response-header-max-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6194,7 +6234,7 @@ changes:
     - id: response-header-min-contains-decreased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6204,7 +6244,7 @@ changes:
     - id: response-header-min-contains-increased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6214,7 +6254,7 @@ changes:
     - id: response-header-min-contains-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6224,7 +6264,7 @@ changes:
     - id: response-header-min-contains-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6234,7 +6274,7 @@ changes:
     - id: response-header-min-decreased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6244,7 +6284,7 @@ changes:
     - id: response-header-min-increased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6254,7 +6294,7 @@ changes:
     - id: response-header-min-items-decreased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6264,7 +6304,7 @@ changes:
     - id: response-header-min-items-increased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6274,7 +6314,7 @@ changes:
     - id: response-header-min-items-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6284,7 +6324,7 @@ changes:
     - id: response-header-min-items-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6294,7 +6334,7 @@ changes:
     - id: response-header-min-length-decreased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6304,7 +6344,7 @@ changes:
     - id: response-header-min-length-increased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6314,7 +6354,7 @@ changes:
     - id: response-header-min-length-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6324,7 +6364,7 @@ changes:
     - id: response-header-min-length-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6334,7 +6374,7 @@ changes:
     - id: response-header-min-properties-decreased
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6344,7 +6384,7 @@ changes:
     - id: response-header-min-properties-increased
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6354,7 +6394,7 @@ changes:
     - id: response-header-min-properties-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6364,7 +6404,7 @@ changes:
     - id: response-header-min-properties-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6374,7 +6414,7 @@ changes:
     - id: response-header-min-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6384,7 +6424,7 @@ changes:
     - id: response-header-min-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -6394,7 +6434,7 @@ changes:
     - id: response-header-multiple-of-set
       level: info
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: narrows
       claims:
@@ -6404,7 +6444,7 @@ changes:
     - id: response-header-multiple-of-unset
       level: error
       direction: response
-      area: schema
+      area: headers
       kind: constraints
       effect: widens
       claims:
@@ -56389,14 +56429,15 @@ coverage:
       polarity: request
       status: covered
       checks:
+        - new-optional-request-parameter-property
         - new-required-request-header-property
+        - new-required-request-parameter-property
     - location: paths.*.*.parameters.*.schema.properties.*
       action: remove
       polarity: request
-      status: waived
-      category: open
-      reason: 'parameter schemas are checked for type/format, enum, bounds, pattern, nullable, default, and required/property membership; the remaining schema keywords are unchecked (tracked in #1054, #1155, #1156, #1157)'
-      suggestedId: request-parameter-propertie-removed
+      status: covered
+      checks:
+        - request-parameter-property-removed
     - location: paths.*.*.parameters.*.schema.propertyNames
       action: set
       polarity: request
@@ -56431,6 +56472,7 @@ coverage:
       status: covered
       checks:
         - request-header-property-became-required
+        - request-parameter-property-became-required
     - location: paths.*.*.parameters.*.schema.required
       action: remove
       polarity: request
