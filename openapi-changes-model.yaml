@@ -2,7 +2,7 @@
 # do not edit by hand. See README.md for how to propose a change.
 model: OpenAPI Changes Model
 version: 0.1.0-draft
-generated_from: oasdiff v1.42.0
+generated_from: oasdiff v1.43.0
 vocabulary:
     locations: 'A location is a path through the OpenAPI object model, dot-separated, with * standing in for a name the API author chooses (a path, a method, a media type, a property name) and x-* for a specification extension: paths.*.*.requestBody.content.*.schema.maxLength names the maxLength keyword of any request body schema. A claim is location:action[,action...], the edits a change covers; a claim pattern may use ** to cover a location family.'
     actions:
@@ -831,6 +831,26 @@ changes:
         - paths.*.*.requestBody:set
       description: required request body added
       message: added required request body
+    - id: request-body-additional-properties-narrowed
+      level: error
+      direction: request
+      area: schema
+      kind: structure
+      effect: narrows
+      claims:
+        - paths.*.*.requestBody.content.*.schema.additionalProperties:set,change
+      description: additionalProperties narrowed in request body
+      message: narrowed 'additionalProperties' of the request body from %s to %s
+    - id: request-body-additional-properties-widened
+      level: info
+      direction: request
+      area: schema
+      kind: structure
+      effect: widens
+      claims:
+        - paths.*.*.requestBody.content.*.schema.additionalProperties:unset,change
+      description: additionalProperties widened in request body
+      message: widened 'additionalProperties' of the request body from %s to %s
     - id: request-body-all-of-added
       level: error
       direction: request
@@ -2056,6 +2076,16 @@ changes:
         - paths.*.*.requestBody.content.*.schema.unevaluatedProperties:set
       description: unevaluatedProperties constraint added to request body
       message: added 'unevaluatedProperties' constraint to the request body
+    - id: request-body-unevaluated-properties-narrowed
+      level: error
+      direction: request
+      area: schema
+      kind: structure
+      effect: narrows
+      claims:
+        - paths.*.*.requestBody.content.*.schema.unevaluatedProperties:change
+      description: unevaluatedProperties narrowed in request body
+      message: narrowed 'unevaluatedProperties' of the request body from %s to %s
     - id: request-body-unevaluated-properties-removed
       level: info
       direction: request
@@ -2066,6 +2096,16 @@ changes:
         - paths.*.*.requestBody.content.*.schema.unevaluatedProperties:unset
       description: unevaluatedProperties constraint removed from request body
       message: removed 'unevaluatedProperties' constraint from the request body
+    - id: request-body-unevaluated-properties-widened
+      level: info
+      direction: request
+      area: schema
+      kind: structure
+      effect: widens
+      claims:
+        - paths.*.*.requestBody.content.*.schema.unevaluatedProperties:change
+      description: unevaluatedProperties widened in request body
+      message: widened 'unevaluatedProperties' of the request body from %s to %s
     - id: request-body-unique-items-set
       level: error
       direction: request
@@ -2862,6 +2902,16 @@ changes:
         - paths.*.*.parameters.*.schema.pattern:unset
       description: request parameter pattern unset
       message: removed the pattern %s from the %s request parameter %s
+    - id: request-parameter-property-became-enum
+      level: error
+      direction: request
+      area: parameters
+      kind: values
+      effect: narrows
+      claims:
+        - paths.*.*.parameters.*.schema.enum:add
+      description: request parameter property restricted to enum
+      message: the property %s of the %s request parameter %s was restricted to a list of enum values
     - id: request-parameter-property-became-not-enum
       level: info
       direction: request
@@ -3152,6 +3202,26 @@ changes:
         - paths.*.*.parameters.*.schema.x-*:change
       description: request parameter x-extensible-enum value deleted
       message: removed the x-extensible-enum value %s from the %s request parameter %s
+    - id: request-property-additional-properties-narrowed
+      level: error
+      direction: request
+      area: schema
+      kind: structure
+      effect: narrows
+      claims:
+        - paths.*.*.requestBody.content.*.schema.additionalProperties:set,change
+      description: additionalProperties narrowed in request property
+      message: narrowed 'additionalProperties' of the request property %s from %s to %s
+    - id: request-property-additional-properties-widened
+      level: info
+      direction: request
+      area: schema
+      kind: structure
+      effect: widens
+      claims:
+        - paths.*.*.requestBody.content.*.schema.additionalProperties:unset,change
+      description: additionalProperties widened in request property
+      message: widened 'additionalProperties' of the request property %s from %s to %s
     - id: request-property-all-of-added
       level: error
       direction: request
@@ -4503,6 +4573,16 @@ changes:
         - paths.*.*.requestBody.content.*.schema.unevaluatedProperties:set
       description: unevaluatedProperties constraint added to request property
       message: added 'unevaluatedProperties' constraint to the request property %s
+    - id: request-property-unevaluated-properties-narrowed
+      level: error
+      direction: request
+      area: schema
+      kind: structure
+      effect: narrows
+      claims:
+        - paths.*.*.requestBody.content.*.schema.unevaluatedProperties:change
+      description: unevaluatedProperties narrowed in request property
+      message: narrowed 'unevaluatedProperties' of the request property %s from %s to %s
     - id: request-property-unevaluated-properties-removed
       level: info
       direction: request
@@ -4513,6 +4593,16 @@ changes:
         - paths.*.*.requestBody.content.*.schema.unevaluatedProperties:unset
       description: unevaluatedProperties constraint removed from request property
       message: removed 'unevaluatedProperties' constraint from the request property %s
+    - id: request-property-unevaluated-properties-widened
+      level: info
+      direction: request
+      area: schema
+      kind: structure
+      effect: widens
+      claims:
+        - paths.*.*.requestBody.content.*.schema.unevaluatedProperties:change
+      description: unevaluatedProperties widened in request property
+      message: widened 'unevaluatedProperties' of the request property %s from %s to %s
     - id: request-property-unique-items-set
       level: error
       direction: request
@@ -4707,6 +4797,26 @@ changes:
         - paths.*.*.responses.*.headers.*:remove
       description: required response header removed
       message: the mandatory response header %s removed for the status %s
+    - id: response-body-additional-properties-narrowed
+      level: info
+      direction: response
+      area: schema
+      kind: structure
+      effect: narrows
+      claims:
+        - paths.*.*.responses.*.content.*.schema.additionalProperties:set,change
+      description: additionalProperties narrowed in response body
+      message: narrowed 'additionalProperties' of the response body from %s to %s for the status %s
+    - id: response-body-additional-properties-widened
+      level: error
+      direction: response
+      area: schema
+      kind: structure
+      effect: widens
+      claims:
+        - paths.*.*.responses.*.content.*.schema.additionalProperties:unset,change
+      description: additionalProperties widened in response body
+      message: widened 'additionalProperties' of the response body from %s to %s for the status %s
     - id: response-body-all-of-added
       level: info
       direction: response
@@ -5867,6 +5977,16 @@ changes:
         - paths.*.*.responses.*.content.*.schema.unevaluatedProperties:set
       description: unevaluatedProperties constraint added to response body
       message: added 'unevaluatedProperties' constraint to the response body for the status %s
+    - id: response-body-unevaluated-properties-narrowed
+      level: info
+      direction: response
+      area: schema
+      kind: structure
+      effect: narrows
+      claims:
+        - paths.*.*.responses.*.content.*.schema.unevaluatedProperties:change
+      description: unevaluatedProperties narrowed in response body
+      message: narrowed 'unevaluatedProperties' of the response body from %s to %s for the status %s
     - id: response-body-unevaluated-properties-removed
       level: error
       direction: response
@@ -5877,6 +5997,16 @@ changes:
         - paths.*.*.responses.*.content.*.schema.unevaluatedProperties:unset
       description: unevaluatedProperties constraint removed from response body
       message: removed 'unevaluatedProperties' constraint from the response body for the status %s
+    - id: response-body-unevaluated-properties-widened
+      level: error
+      direction: response
+      area: schema
+      kind: structure
+      effect: widens
+      claims:
+        - paths.*.*.responses.*.content.*.schema.unevaluatedProperties:change
+      description: unevaluatedProperties widened in response body
+      message: widened 'unevaluatedProperties' of the response body from %s to %s for the status %s
     - id: response-body-unique-items-unset
       level: error
       direction: response
@@ -6757,6 +6887,26 @@ changes:
         - paths.*.*.responses.*.content.*.schema.properties.*:remove
       description: response optional write-only property removed
       message: removed the optional write-only property %s from the response with the %s status
+    - id: response-property-additional-properties-narrowed
+      level: info
+      direction: response
+      area: schema
+      kind: structure
+      effect: narrows
+      claims:
+        - paths.*.*.responses.*.content.*.schema.additionalProperties:set,change
+      description: additionalProperties narrowed in response property
+      message: narrowed 'additionalProperties' of the %s response property from %s to %s for the status %s
+    - id: response-property-additional-properties-widened
+      level: error
+      direction: response
+      area: schema
+      kind: structure
+      effect: widens
+      claims:
+        - paths.*.*.responses.*.content.*.schema.additionalProperties:unset,change
+      description: additionalProperties widened in response property
+      message: widened 'additionalProperties' of the %s response property from %s to %s for the status %s
     - id: response-property-all-of-added
       level: info
       direction: response
@@ -8065,6 +8215,16 @@ changes:
         - paths.*.*.responses.*.content.*.schema.unevaluatedProperties:set
       description: unevaluatedProperties constraint added to response property
       message: added 'unevaluatedProperties' constraint to the %s response property for the status %s
+    - id: response-property-unevaluated-properties-narrowed
+      level: info
+      direction: response
+      area: schema
+      kind: structure
+      effect: narrows
+      claims:
+        - paths.*.*.responses.*.content.*.schema.unevaluatedProperties:change
+      description: unevaluatedProperties narrowed in response property
+      message: narrowed 'unevaluatedProperties' of the %s response property from %s to %s for the status %s
     - id: response-property-unevaluated-properties-removed
       level: error
       direction: response
@@ -8075,6 +8235,16 @@ changes:
         - paths.*.*.responses.*.content.*.schema.unevaluatedProperties:unset
       description: unevaluatedProperties constraint removed from response property
       message: removed 'unevaluatedProperties' constraint from the %s response property for the status %s
+    - id: response-property-unevaluated-properties-widened
+      level: error
+      direction: response
+      area: schema
+      kind: structure
+      effect: widens
+      claims:
+        - paths.*.*.responses.*.content.*.schema.unevaluatedProperties:change
+      description: unevaluatedProperties widened in response property
+      message: widened 'unevaluatedProperties' of the %s response property from %s to %s for the status %s
     - id: response-property-unique-items-unset
       level: error
       direction: response
@@ -55876,6 +56046,7 @@ coverage:
         - request-header-property-became-enum
         - request-parameter-became-enum
         - request-parameter-enum-value-added
+        - request-parameter-property-became-enum
         - request-parameter-property-enum-value-added
     - location: paths.*.*.parameters.*.schema.enum
       action: remove
@@ -60033,24 +60204,26 @@ coverage:
     - location: paths.*.*.requestBody.content.*.schema.additionalProperties
       action: change
       polarity: request
-      status: waived
-      category: open
-      reason: 'setting additionalProperties:false narrows accepted request objects (breaking) and is unchecked (tracked in #1054)'
-      suggestedId: request-body-additional-properties-changed
+      status: covered
+      checks:
+        - request-body-additional-properties-narrowed
+        - request-body-additional-properties-widened
+        - request-property-additional-properties-narrowed
+        - request-property-additional-properties-widened
     - location: paths.*.*.requestBody.content.*.schema.additionalProperties
       action: set
       polarity: request
-      status: waived
-      category: open
-      reason: 'setting additionalProperties:false narrows accepted request objects (breaking) and is unchecked (tracked in #1054)'
-      suggestedId: request-body-additional-properties-set
+      status: covered
+      checks:
+        - request-body-additional-properties-narrowed
+        - request-property-additional-properties-narrowed
     - location: paths.*.*.requestBody.content.*.schema.additionalProperties
       action: unset
       polarity: request
-      status: waived
-      category: open
-      reason: 'setting additionalProperties:false narrows accepted request objects (breaking) and is unchecked (tracked in #1054)'
-      suggestedId: request-body-additional-properties-unset
+      status: covered
+      checks:
+        - request-body-additional-properties-widened
+        - request-property-additional-properties-widened
     - location: paths.*.*.requestBody.content.*.schema.allOf.*
       action: add
       polarity: request
@@ -61130,10 +61303,12 @@ coverage:
     - location: paths.*.*.requestBody.content.*.schema.unevaluatedProperties
       action: change
       polarity: request
-      status: waived
-      category: open
-      reason: 'switching unevaluatedProperties between boolean and schema form is unchecked; set/unset have rules (tracked in #1054)'
-      suggestedId: request-body-unevaluated-properties-changed
+      status: covered
+      checks:
+        - request-body-unevaluated-properties-narrowed
+        - request-body-unevaluated-properties-widened
+        - request-property-unevaluated-properties-narrowed
+        - request-property-unevaluated-properties-widened
     - location: paths.*.*.requestBody.content.*.schema.unevaluatedProperties
       action: set
       polarity: request
@@ -64642,24 +64817,26 @@ coverage:
     - location: paths.*.*.responses.*.content.*.schema.additionalProperties
       action: change
       polarity: response
-      status: waived
-      category: open
-      reason: 'setting additionalProperties:false narrows accepted request objects (breaking) and is unchecked (tracked in #1054)'
-      suggestedId: response-additional-properties-changed
+      status: covered
+      checks:
+        - response-body-additional-properties-narrowed
+        - response-body-additional-properties-widened
+        - response-property-additional-properties-narrowed
+        - response-property-additional-properties-widened
     - location: paths.*.*.responses.*.content.*.schema.additionalProperties
       action: set
       polarity: response
-      status: waived
-      category: open
-      reason: 'setting additionalProperties:false narrows accepted request objects (breaking) and is unchecked (tracked in #1054)'
-      suggestedId: response-additional-properties-set
+      status: covered
+      checks:
+        - response-body-additional-properties-narrowed
+        - response-property-additional-properties-narrowed
     - location: paths.*.*.responses.*.content.*.schema.additionalProperties
       action: unset
       polarity: response
-      status: waived
-      category: open
-      reason: 'setting additionalProperties:false narrows accepted request objects (breaking) and is unchecked (tracked in #1054)'
-      suggestedId: response-additional-properties-unset
+      status: covered
+      checks:
+        - response-body-additional-properties-widened
+        - response-property-additional-properties-widened
     - location: paths.*.*.responses.*.content.*.schema.allOf.*
       action: add
       polarity: response
@@ -65741,10 +65918,12 @@ coverage:
     - location: paths.*.*.responses.*.content.*.schema.unevaluatedProperties
       action: change
       polarity: response
-      status: waived
-      category: open
-      reason: 'switching unevaluatedProperties between boolean and schema form is unchecked; set/unset have rules (tracked in #1054)'
-      suggestedId: response-unevaluated-properties-changed
+      status: covered
+      checks:
+        - response-body-unevaluated-properties-narrowed
+        - response-body-unevaluated-properties-widened
+        - response-property-unevaluated-properties-narrowed
+        - response-property-unevaluated-properties-widened
     - location: paths.*.*.responses.*.content.*.schema.unevaluatedProperties
       action: set
       polarity: response
