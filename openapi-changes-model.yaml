@@ -2,7 +2,7 @@
 # do not edit by hand. See README.md for how to propose a change.
 model: OpenAPI Changes Model
 version: 0.1.0-draft
-generated_from: oasdiff v1.46.0
+generated_from: oasdiff v1.47.0
 vocabulary:
     locations: 'A location is a path through the OpenAPI object model, dot-separated, with * standing in for a name the API author chooses (a path, a method, a media type, a property name) and x-* for a specification extension: paths.*.*.requestBody.content.*.schema.maxLength names the maxLength keyword of any request body schema. A claim is location:action[,action...], the edits a change covers; a claim pattern may use ** to cover a location family.'
     actions:
@@ -231,7 +231,7 @@ changes:
       effect: narrows
       claims:
         - security.*:remove
-      description: security scheme deleted in security
+      description: security scheme removed in security
       message: the security scheme %s was removed from the API
     - id: api-global-security-scope-added
       level: error
@@ -251,7 +251,7 @@ changes:
       effect: widens
       claims:
         - security.*.*:remove
-      description: scope deleted from a security scheme in security
+      description: scope removed from a security scheme in security
       message: the security scope %s was removed from the global security scheme %s
     - id: api-invalid-stability-level
       level: error
@@ -281,7 +281,7 @@ changes:
       effect: none
       claims:
         - paths.*.*.operationId:unset,change
-      description: operation ID deleted from an endpoint
+      description: operation ID removed from an endpoint
       message: API operation id %s removed and replaced with %s
     - id: api-path-removed-before-sunset
       level: error
@@ -291,7 +291,7 @@ changes:
       effect: violation
       claims:
         - paths.*:remove
-      description: path and endpoint deleted before sunset date
+      description: path and endpoint removed before sunset date
       message: API path removed before the sunset date %s
     - id: api-path-removed-with-deprecation
       level: info
@@ -303,7 +303,7 @@ changes:
         - sanctioned
       claims:
         - paths.*:remove
-      description: path and endpoint deleted after deprecation
+      description: path and endpoint removed after deprecation
       message: API path removed with deprecation
     - id: api-path-removed-without-deprecation
       level: error
@@ -313,7 +313,7 @@ changes:
       effect: narrows
       claims:
         - paths.*:remove
-      description: path and endpoint deleted without deprecation
+      description: path and endpoint removed without deprecation
       message: API path removed without deprecation
     - id: api-path-sunset-parse
       level: error
@@ -323,7 +323,7 @@ changes:
       effect: violation
       claims:
         - paths.*:remove
-      description: path and endpoint deleted with invalid or missing sunset date
+      description: path and endpoint removed with invalid or missing sunset date
       message: 'sunset date doesn''t conform with RFC3339: %v'
     - id: api-removed-before-sunset
       level: error
@@ -333,7 +333,7 @@ changes:
       effect: violation
       claims:
         - paths.*.*:remove
-      description: endpoint deleted before sunset date
+      description: endpoint removed before sunset date
       message: API removed before the sunset date %s
     - id: api-removed-with-deprecation
       level: info
@@ -345,7 +345,7 @@ changes:
         - sanctioned
       claims:
         - paths.*.*:remove
-      description: endpoint deleted after deprecation
+      description: endpoint removed after deprecation
       message: API removed with deprecation
     - id: api-removed-without-deprecation
       level: error
@@ -355,7 +355,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*:remove
-      description: endpoint deleted without deprecation
+      description: endpoint removed without deprecation
       message: API removed without deprecation
     - id: api-schema-removed
       level: info
@@ -365,7 +365,7 @@ changes:
       effect: none
       claims:
         - components.schemas.*:remove
-      description: schema deleted from components/schemas
+      description: schema removed from components/schemas
       message: removed the schema %s
     - id: api-security-added
       level: info
@@ -485,7 +485,7 @@ changes:
       effect: none
       claims:
         - components.securitySchemes.*.flows.**.scopes.*:remove
-      description: scope deleted from OAuth flow in components/securitySchemes
+      description: scope removed from OAuth flow in components/securitySchemes
       message: the component security scheme %s oauth %s flow scope %s was removed
     - id: api-security-component-oauth-token-url-changed
       level: warning
@@ -525,7 +525,7 @@ changes:
       effect: none
       claims:
         - components.securitySchemes.*:remove
-      description: security scheme deleted in components/securitySchemes
+      description: security scheme removed in components/securitySchemes
       message: the component security scheme %s was removed
     - id: api-security-component-type-changed
       level: error
@@ -545,7 +545,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*.security.*:remove
-      description: security requirements deleted from endpoint
+      description: security requirements removed from endpoint
       message: the endpoint scheme security %s was removed from the API
     - id: api-security-scope-added
       level: error
@@ -565,7 +565,7 @@ changes:
       effect: widens
       claims:
         - paths.*.*.security.*.*:remove
-      description: scope deleted from an endpoint's security scheme
+      description: scope removed from an endpoint's security scheme
       message: the security scope %s was removed from the endpoint's security scheme %s
     - id: api-stability-decreased
       level: error
@@ -636,7 +636,7 @@ changes:
       effect: none
       claims:
         - paths.*.*.tags:remove
-      description: endpoint tag deleted
+      description: endpoint tag removed
       message: API tag %s removed
     - id: api-version-changed
       level: info
@@ -809,7 +809,7 @@ changes:
       effect: none
       claims:
         - paths.*.*.responses.*.headers.*:remove
-      description: optional response header deleted
+      description: optional response header removed
       message: the optional response header %s removed for the status %s
     - id: request-body-added-optional
       level: info
@@ -879,7 +879,7 @@ changes:
       effect: widens
       claims:
         - paths.*.*.requestBody.content.*.schema.allOf.*:remove
-      description: sub-schema deleted from allOf in request body
+      description: sub-schema removed from allOf in request body
       message: removed %s from the request body `allOf` list
     - id: request-body-all-of-removed-annotation-only
       level: info
@@ -909,7 +909,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*.requestBody.content.*.schema.anyOf.*:remove
-      description: sub-schema deleted from anyOf in request body
+      description: sub-schema removed from anyOf in request body
       message: removed %s from the request body `anyOf` list
     - id: request-body-became-enum
       level: error
@@ -982,7 +982,7 @@ changes:
       claims:
         - paths.*.*.requestBody.content.*.schema.const:set
       description: request body const value set
-      message: the request body %s const value %s was added
+      message: the request body const value %s was added
     - id: request-body-const-changed
       level: error
       direction: request
@@ -992,7 +992,7 @@ changes:
       claims:
         - paths.*.*.requestBody.content.*.schema.const:change
       description: request body const value modified
-      message: the request body %s const value changed from %s to %s
+      message: the request body const value changed from %s to %s
     - id: request-body-const-removed
       level: info
       direction: request
@@ -1002,7 +1002,7 @@ changes:
       claims:
         - paths.*.*.requestBody.content.*.schema.const:unset
       description: request body const value unset
-      message: the request body %s const value %s was removed
+      message: the request body const value %s was removed
     - id: request-body-contains-added
       level: error
       direction: request
@@ -1072,7 +1072,7 @@ changes:
       claims:
         - paths.*.*.requestBody.content.*.schema.default:set
       description: request body default value set
-      message: the request body %s default value %s was added
+      message: the request body default value %s was added
     - id: request-body-default-value-changed
       level: info
       direction: request
@@ -1082,7 +1082,7 @@ changes:
       claims:
         - paths.*.*.requestBody.content.*.schema.default:change
       description: request body default value modified
-      message: the request body %s default value changed from %s to %s
+      message: the request body default value changed from %s to %s
     - id: request-body-default-value-removed
       level: info
       direction: request
@@ -1092,7 +1092,7 @@ changes:
       claims:
         - paths.*.*.requestBody.content.*.schema.default:unset
       description: request body default value unset
-      message: the request body %s default value %s was removed
+      message: the request body default value %s was removed
     - id: request-body-dependent-required-added
       level: error
       direction: request
@@ -1181,7 +1181,7 @@ changes:
       effect: none
       claims:
         - paths.*.*.requestBody.content.*.schema.discriminator.mapping.*:remove
-      description: request body discriminator mapping deleted
+      description: request body discriminator mapping removed
       message: removed %s mapping keys from the request discriminator
     - id: request-body-discriminator-property-name-changed
       level: info
@@ -1201,7 +1201,7 @@ changes:
       effect: none
       claims:
         - paths.*.*.requestBody.content.*.schema.discriminator:unset
-      description: request body discriminator deleted
+      description: request body discriminator removed
       message: removed request discriminator
     - id: request-body-else-added
       level: error
@@ -1241,7 +1241,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*.requestBody.content.*.schema.enum:remove
-      description: request body enum value deleted
+      description: request body enum value removed
       message: request body enum value removed %s
     - id: request-body-exclusive-max-decreased
       level: error
@@ -1601,7 +1601,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*.requestBody.content.*:remove
-      description: request body media-type deleted
+      description: request body media-type removed
       message: removed the media type %s from the request body
     - id: request-body-media-type-schema-added
       level: error
@@ -1901,7 +1901,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*.requestBody.content.*.schema.oneOf.*:remove
-      description: sub-schema deleted from oneOf in request body
+      description: sub-schema removed from oneOf in request body
       message: removed %s from the request body `oneOf` list
     - id: request-body-pattern-property-added
       level: error
@@ -2340,7 +2340,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*.parameters.*.schema.enum:remove
-      description: request parameter enum value deleted
+      description: request parameter enum value removed
       message: removed the enum value %s from the %s request parameter %s
     - id: request-parameter-exclusive-max-decreased
       level: error
@@ -3004,6 +3004,28 @@ changes:
         - paths.*.*.parameters.*.schema.properties.*:remove
       description: request parameter property removed
       message: removed the property %s from the %s request parameter %s
+    - id: request-parameter-property-removed-before-sunset
+      level: error
+      direction: request
+      area: parameters
+      kind: existence
+      effect: violation
+      claims:
+        - paths.*.*.parameters.*.schema.properties.*:remove
+      description: request parameter property removed before sunset date
+      message: removed the property %s from the %s request parameter %s before the sunset date %s
+    - id: request-parameter-property-removed-with-deprecation
+      level: info
+      direction: request
+      area: parameters
+      kind: existence
+      effect: unknown
+      guards:
+        - sanctioned
+      claims:
+        - paths.*.*.parameters.*.schema.properties.*:remove
+      description: request parameter property removed after deprecation
+      message: removed the deprecated property %s from the %s request parameter %s
     - id: request-parameter-property-schema-became-false
       level: error
       direction: request
@@ -3075,8 +3097,8 @@ changes:
       effect: unknown
       claims:
         - paths.*.*.parameters.*:remove
-      description: request parameter deleted
-      message: deleted the %s request parameter %s
+      description: request parameter removed
+      message: removed the %s request parameter %s
     - id: request-parameter-removed-before-sunset
       level: error
       direction: request
@@ -3085,8 +3107,8 @@ changes:
       effect: violation
       claims:
         - paths.*.*.parameters.*:remove
-      description: request parameter deleted before sunset date
-      message: deleted the %s request parameter %s before the sunset date %s
+      description: request parameter removed before sunset date
+      message: removed the %s request parameter %s before the sunset date %s
     - id: request-parameter-removed-with-deprecation
       level: info
       direction: request
@@ -3097,8 +3119,8 @@ changes:
         - sanctioned
       claims:
         - paths.*.*.parameters.*:remove
-      description: request parameter deleted after deprecation
-      message: deleted the %s request parameter %s with deprecation
+      description: request parameter removed after deprecation
+      message: removed the %s request parameter %s with deprecation
     - id: request-parameter-schema-became-false
       level: error
       direction: request
@@ -3158,8 +3180,8 @@ changes:
       effect: violation
       claims:
         - paths.*.*.parameters.*.x-*:remove
-      description: request parameter sunset date deleted while still deprecated
-      message: '%s request parameter %s sunset date deleted, but deprecated=true kept'
+      description: request parameter sunset date removed while still deprecated
+      message: '%s request parameter %s sunset date removed, but deprecated=true kept'
     - id: request-parameter-sunset-parse
       level: error
       direction: request
@@ -3200,7 +3222,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*.parameters.*.schema.x-*:change
-      description: request parameter x-extensible-enum value deleted
+      description: request parameter x-extensible-enum value removed
       message: removed the x-extensible-enum value %s from the %s request parameter %s
     - id: request-property-additional-properties-narrowed
       level: error
@@ -3250,7 +3272,7 @@ changes:
       effect: widens
       claims:
         - paths.*.*.requestBody.content.*.schema.allOf.*:remove
-      description: sub-schema deleted from allOf in request property
+      description: sub-schema removed from allOf in request property
       message: removed %s from the %s request property `allOf` list
     - id: request-property-all-of-removed-annotation-only
       level: info
@@ -3280,7 +3302,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*.requestBody.content.*.schema.anyOf.*:remove
-      description: sub-schema deleted from anyOf in request property
+      description: sub-schema removed from anyOf in request property
       message: removed %s from the %s request property `anyOf` list
     - id: request-property-became-enum
       level: error
@@ -3605,7 +3627,7 @@ changes:
       effect: none
       claims:
         - paths.*.*.requestBody.content.*.schema.discriminator.mapping.*:remove
-      description: request property discriminator mapping deleted
+      description: request property discriminator mapping removed
       message: removed %s discriminator mapping keys from the %s request property
     - id: request-property-discriminator-property-name-changed
       level: info
@@ -4265,7 +4287,7 @@ changes:
       effect: narrows
       claims:
         - paths.*.*.requestBody.content.*.schema.oneOf.*:remove
-      description: sub-schema deleted from oneOf in request property
+      description: sub-schema removed from oneOf in request property
       message: removed %s from the %s request property `oneOf` list
     - id: request-property-pattern-added
       level: error
@@ -4488,8 +4510,8 @@ changes:
       effect: violation
       claims:
         - paths.*.*.requestBody.content.*.schema.x-*:remove
-      description: request property sunset date deleted while still deprecated
-      message: request property %s sunset date deleted, but deprecated=true kept
+      description: request property sunset date removed while still deprecated
+      message: request property %s sunset date removed, but deprecated=true kept
     - id: request-property-then-added
       level: error
       direction: request
@@ -4797,6 +4819,29 @@ changes:
         - paths.*.*.responses.*.headers.*:remove
       description: required response header removed
       message: the mandatory response header %s removed for the status %s
+    - id: required-response-header-removed-before-sunset
+      level: error
+      direction: response
+      area: headers
+      kind: existence
+      effect: violation
+      claims:
+        - paths.*.*.responses.*.headers.*:remove
+      description: required response header removed before sunset date
+      message: the mandatory response header %s removed for the status %s before the sunset date %s
+    - id: required-response-header-removed-with-deprecation
+      level: info
+      direction: response
+      area: headers
+      kind: existence
+      effect: narrows
+      guards:
+        - negotiated
+        - sanctioned
+      claims:
+        - paths.*.*.responses.*.headers.*:remove
+      description: required response header removed after deprecation
+      message: removed the deprecated mandatory response header %s for the status %s
     - id: response-body-additional-properties-narrowed
       level: info
       direction: response
@@ -4908,7 +4953,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.const:set
       description: response body const value set
-      message: the response body %s const value %s was added for the status %s
+      message: the response body const value %s was added for the status %s
     - id: response-body-const-changed
       level: error
       direction: response
@@ -4918,7 +4963,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.const:change
       description: response body const value modified
-      message: the response body %s const value changed from %s to %s for the status %s
+      message: the response body const value changed from %s to %s for the status %s
     - id: response-body-const-removed
       level: error
       direction: response
@@ -4928,7 +4973,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.const:unset
       description: response body const value unset
-      message: the response body %s const value %s was removed for the status %s
+      message: the response body const value %s was removed for the status %s
     - id: response-body-contains-added
       level: info
       direction: response
@@ -4998,7 +5043,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.default:set
       description: response body default value set
-      message: the response body %s default value %s was added for the status %s
+      message: the response body default value %s was added for the status %s
     - id: response-body-default-value-changed
       level: info
       direction: response
@@ -5008,7 +5053,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.default:change
       description: response body default value changed
-      message: the response body %s default value changed from %s to %s for the status %s
+      message: the response body default value changed from %s to %s for the status %s
     - id: response-body-default-value-removed
       level: info
       direction: response
@@ -5018,7 +5063,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.default:unset
       description: response body default value unset
-      message: the response body %s default value %s was removed for the status %s
+      message: the response body default value %s was removed for the status %s
     - id: response-body-dependent-required-added
       level: info
       direction: response
@@ -5107,7 +5152,7 @@ changes:
       effect: none
       claims:
         - paths.*.*.responses.*.content.*.schema.discriminator.mapping.*:remove
-      description: response body discriminator mapping deleted
+      description: response body discriminator mapping removed
       message: removed %s mapping keys from the response discriminator for the response status %s
     - id: response-body-discriminator-property-name-changed
       level: info
@@ -6081,6 +6126,46 @@ changes:
         - paths.*.*.responses.*.headers.*.required:unset
       description: response header became optional
       message: the response header %s became optional for the status %s
+    - id: response-header-deprecated
+      level: info
+      direction: response
+      area: headers
+      kind: lifecycle
+      effect: none
+      claims:
+        - paths.*.*.responses.*.headers.*.deprecated:set
+      description: response header deprecated
+      message: the response header %s was deprecated for the status %s
+    - id: response-header-deprecated-sunset-invalid
+      level: error
+      direction: response
+      area: headers
+      kind: lifecycle
+      effect: violation
+      claims:
+        - paths.*.*.responses.*.headers.*.deprecated:set
+      description: response header deprecated with invalid sunset date
+      message: 'the response header %s was deprecated for the status %s with a sunset date that doesn''t conform with RFC3339: %s'
+    - id: response-header-deprecated-sunset-missing
+      level: error
+      direction: response
+      area: headers
+      kind: lifecycle
+      effect: violation
+      claims:
+        - paths.*.*.responses.*.headers.*.deprecated:set
+      description: response header deprecated without sunset date
+      message: the response header %s was deprecated for the status %s without sunset date
+    - id: response-header-deprecated-with-sunset
+      level: info
+      direction: response
+      area: headers
+      kind: lifecycle
+      effect: none
+      claims:
+        - paths.*.*.responses.*.headers.*.deprecated:set
+      description: response header deprecated with sunset date
+      message: the response header %s was deprecated for the status %s with sunset date %s
     - id: response-header-exclusive-max-decreased
       level: info
       direction: response
@@ -6581,6 +6666,16 @@ changes:
         - paths.*.*.responses.*.headers.*.schema.multipleOf:unset
       description: response header multipleOf unset
       message: the %s response header's multipleOf was unset from %s for the status %s
+    - id: response-header-reactivated
+      level: info
+      direction: response
+      area: headers
+      kind: lifecycle
+      effect: none
+      claims:
+        - paths.*.*.responses.*.headers.*.deprecated:unset
+      description: response header reactivated (deprecation set to false)
+      message: the response header %s was reactivated for the status %s
     - id: response-header-schema-became-false
       level: info
       direction: response
@@ -6601,6 +6696,16 @@ changes:
         - paths.*.*.responses.*.headers.*.schema.type:add
       description: response header schema is no longer the boolean `false`
       message: the schema of the response header %s is no longer `false` for the status %s and allows values again
+    - id: response-header-sunset-date-too-small
+      level: error
+      direction: response
+      area: headers
+      kind: lifecycle
+      effect: violation
+      claims:
+        - paths.*.*.responses.*.headers.*.deprecated:set
+      description: deprecated response header sunset before min required deprecation days
+      message: the response header %s for the status %s has a sunset date %s that is too small, must be at least %s days from now
     - id: response-header-type-changed
       level: error
       direction: response
@@ -6738,7 +6843,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.enum:add
       description: response mediatype restricted to enum
-      message: the response schema %s for the response status %s was restricted to a list of enum values
+      message: the response schema for the response status %s was restricted to a list of enum values
     - id: response-mediatype-became-not-enum
       level: error
       direction: response
@@ -6748,7 +6853,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.enum:remove
       description: response mediatype enum removed
-      message: removed the enum constraint from the response schema %s for the response status %s
+      message: removed the enum constraint from the response schema for the response status %s
     - id: response-mediatype-enum-value-added
       level: error
       direction: response
@@ -6758,7 +6863,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.enum:add
       description: response mediatype enum value added
-      message: added the new %s enum value to the response schema %s for the response status %s
+      message: added the new %s enum value to the response schema for the response status %s
     - id: response-mediatype-enum-value-removed
       level: info
       direction: response
@@ -6768,7 +6873,7 @@ changes:
       claims:
         - paths.*.*.responses.*.content.*.schema.enum:remove
       description: response mediatype enum value removed
-      message: response schema %s enum value removed %s
+      message: response schema enum value removed %s
     - id: response-non-success-status-added
       level: info
       direction: response
@@ -7278,7 +7383,7 @@ changes:
       effect: none
       claims:
         - paths.*.*.responses.*.content.*.schema.discriminator.mapping.*:remove
-      description: response property discriminator mapping deleted
+      description: response property discriminator mapping removed
       message: removed %s discriminator mapping keys from the %s response property for the response status %s
     - id: response-property-discriminator-property-name-changed
       level: info
@@ -8119,8 +8224,8 @@ changes:
       effect: violation
       claims:
         - paths.*.*.responses.*.content.*.schema.x-*:remove
-      description: response property sunset date deleted while still deprecated
-      message: response property %s sunset date deleted, but deprecated=true kept
+      description: response property sunset date removed while still deprecated
+      message: response property %s sunset date removed, but deprecated=true kept
     - id: response-property-then-added
       level: info
       direction: response
@@ -8255,6 +8360,16 @@ changes:
         - paths.*.*.responses.*.content.*.schema.uniqueItems:unset
       description: response property uniqueItems unset
       message: the %s response property's uniqueItems was unset for the response status %s
+    - id: response-property-x-extensible-enum-value-added
+      level: info
+      direction: response
+      area: schema
+      kind: values
+      effect: none
+      claims:
+        - paths.*.*.responses.*.content.*.schema.x-*:change
+      description: response property x-extensible-enum value added
+      message: added the new x-extensible-enum value %s to the %s response property for the response status %s
     - id: response-required-property-added
       level: info
       direction: response
@@ -8433,8 +8548,8 @@ changes:
       effect: violation
       claims:
         - paths.*.*.x-*:remove
-      description: sunset deleted
-      message: API sunset date deleted, but deprecated=true kept
+      description: sunset removed
+      message: API sunset date removed, but deprecated=true kept
     - id: webhook-added
       level: info
       direction: none
@@ -8463,7 +8578,7 @@ changes:
       effect: violation
       claims:
         - webhooks.*:remove
-      description: webhook deleted before sunset date
+      description: webhook removed before sunset date
       message: webhook %s removed before the sunset date %s
     - id: webhook-removed-with-deprecation
       level: info
@@ -8475,7 +8590,7 @@ changes:
         - sanctioned
       claims:
         - webhooks.*:remove
-      description: webhook deleted after deprecation
+      description: webhook removed after deprecation
       message: webhook %s removed with deprecation
 coverage:
     - location: components
@@ -56629,6 +56744,8 @@ coverage:
       status: covered
       checks:
         - request-parameter-property-removed
+        - request-parameter-property-removed-before-sunset
+        - request-parameter-property-removed-with-deprecation
     - location: paths.*.*.parameters.*.schema.propertyNames
       action: set
       polarity: request
@@ -66006,6 +66123,7 @@ coverage:
         - response-property-sunset-date-changed-earlier
         - response-property-sunset-date-changed-too-small
         - response-property-sunset-date-too-small
+        - response-property-x-extensible-enum-value-added
     - location: paths.*.*.responses.*.content.*.schema.x-*
       action: remove
       polarity: response
@@ -66145,6 +66263,8 @@ coverage:
       checks:
         - optional-response-header-removed
         - required-response-header-removed
+        - required-response-header-removed-before-sunset
+        - required-response-header-removed-with-deprecation
     - location: paths.*.*.responses.*.headers.*.allowEmptyValue
       action: set
       polarity: response
@@ -69080,17 +69200,19 @@ coverage:
     - location: paths.*.*.responses.*.headers.*.deprecated
       action: set
       polarity: response
-      status: waived
-      category: open
-      reason: 'response headers are checked for existence, required, and schema type/format/nullable and the bound keywords; serialization fields, the content form, and the remaining schema keywords are unchecked (tracked in #1162)'
-      suggestedId: response-header-deprecated-set
+      status: covered
+      checks:
+        - response-header-deprecated
+        - response-header-deprecated-sunset-invalid
+        - response-header-deprecated-sunset-missing
+        - response-header-deprecated-with-sunset
+        - response-header-sunset-date-too-small
     - location: paths.*.*.responses.*.headers.*.deprecated
       action: unset
       polarity: response
-      status: waived
-      category: open
-      reason: 'response headers are checked for existence, required, and schema type/format/nullable and the bound keywords; serialization fields, the content form, and the remaining schema keywords are unchecked (tracked in #1162)'
-      suggestedId: response-header-deprecated-unset
+      status: covered
+      checks:
+        - response-header-reactivated
     - location: paths.*.*.responses.*.headers.*.description
       action: change
       polarity: response
@@ -79777,6 +79899,8 @@ coverage:
       status: covered
       checks:
         - request-parameter-property-removed
+        - request-parameter-property-removed-before-sunset
+        - request-parameter-property-removed-with-deprecation
     - location: webhooks.*.*.parameters.*.schema.propertyNames
       action: set
       polarity: request
@@ -89154,6 +89278,7 @@ coverage:
         - response-property-sunset-date-changed-earlier
         - response-property-sunset-date-changed-too-small
         - response-property-sunset-date-too-small
+        - response-property-x-extensible-enum-value-added
     - location: webhooks.*.*.responses.*.content.*.schema.x-*
       action: remove
       polarity: response
@@ -89293,6 +89418,8 @@ coverage:
       checks:
         - optional-response-header-removed
         - required-response-header-removed
+        - required-response-header-removed-before-sunset
+        - required-response-header-removed-with-deprecation
     - location: webhooks.*.*.responses.*.headers.*.allowEmptyValue
       action: set
       polarity: response
@@ -92228,17 +92355,19 @@ coverage:
     - location: webhooks.*.*.responses.*.headers.*.deprecated
       action: set
       polarity: response
-      status: waived
-      category: open
-      reason: 'response headers are checked for existence, required, and schema type/format/nullable and the bound keywords; serialization fields, the content form, and the remaining schema keywords are unchecked (tracked in #1162)'
-      suggestedId: response-header-deprecated-set
+      status: covered
+      checks:
+        - response-header-deprecated
+        - response-header-deprecated-sunset-invalid
+        - response-header-deprecated-sunset-missing
+        - response-header-deprecated-with-sunset
+        - response-header-sunset-date-too-small
     - location: webhooks.*.*.responses.*.headers.*.deprecated
       action: unset
       polarity: response
-      status: waived
-      category: open
-      reason: 'response headers are checked for existence, required, and schema type/format/nullable and the bound keywords; serialization fields, the content form, and the remaining schema keywords are unchecked (tracked in #1162)'
-      suggestedId: response-header-deprecated-unset
+      status: covered
+      checks:
+        - response-header-reactivated
     - location: webhooks.*.*.responses.*.headers.*.description
       action: change
       polarity: response
